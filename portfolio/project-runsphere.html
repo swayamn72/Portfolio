@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>RunSphere — Swayam Nakte</title>
-  <meta name="description" content="RunSphere: an end-to-end privacy-first outdoor territory conquest platform — Turbo monorepo, Expo New Architecture, Fastify 5, PostGIS, Isolation Forest anti-cheat, and ALS quest recommendations.">
+  <title>TURFR — Swayam Nakte</title>
+  <meta name="description" content="TURFR is an Android running app built for Mumbai, with offline GPS tracking, run metrics, and a territory game. Currently in closed testing.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -82,7 +82,7 @@
       border: 2px solid rgba(255,255,255,.12);
       box-shadow: 0 40px 100px rgba(0,0,0,.85);
     }
-    .phone-frame img { width: 100%; aspect-ratio: 9/19.5; object-fit: cover; object-position: top; }
+    .phone-frame img { width: 100%; height: auto; display: block; object-position: top; }
 
     /* content */
     .proj-content { padding: 80px 0; }
@@ -240,7 +240,7 @@
       All projects
     </a>
     <span class="nav-sep">/</span>
-    <span class="nav-proj-name">RunSphere</span>
+    <span class="nav-proj-name">TURFR</span>
   </nav>
 
   <div class="wrap">
@@ -251,12 +251,13 @@
         <span class="proj-num">01 / 06</span>
         <span class="proj-category">Mobile · Backend · ML · Geospatial</span>
       </div>
-      <h1>RunSphere: <em>privacy-first</em> territory conquest</h1>
-      <p class="proj-tagline">An end-to-end outdoor running platform that turns real-world movement into competitive territory control — engineered with Uber H3 spatial indexing, Isolation Forest anti-cheat, ALS quest recommendations, and strict privacy-by-design across an 11-package Turbo 2 monorepo.</p>
+      <h1>TURFR</h1>
+      <p class="proj-tagline">An Android running app built for Mumbai. Track your distance, moving time and pace, claim ground by running a loop, or take on a quest.</p>
+      <p class="proj-tagline">Currently in closed testing. <a href="mailto:swayamsn123@gmail.com?subject=TURFR%20closed%20testing">Email me to try TURFR</a> and I’ll add you to the testers list.</p>
       <div class="proj-links">
         <a href="https://github.com/swayamn72" target="_blank" rel="noopener" class="btn btn-primary">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5A11.5 11.5 0 0 0 .5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.69 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.47.11-3.06 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.77.11 3.06.74.81 1.18 1.84 1.18 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.79.56A11.5 11.5 0 0 0 23.5 12 11.5 11.5 0 0 0 12 .5Z"/></svg>
-          View Source
+          GitHub profile
         </a>
         <a href="./turfr/privacy.html" class="btn btn-ghost">Privacy notice</a>
         <a href="./turfr/terms.html" class="btn btn-ghost">Terms of use</a>
@@ -266,77 +267,29 @@
     <!-- ── PHONE MOCKUPS ── -->
     <div class="phone-section">
       <div class="phone-frame">
-        <img src="./src/assets/runsphere/img1.png" alt="RunSphere App">
+        <img src="./src/assets/runsphere/img1.png" alt="TURFR Home preview with sample weekly activity">
       </div>
       <div class="phone-frame" style="margin-top:28px;">
-        <img src="./src/assets/runsphere/img2.png" alt="RunSphere Map">
-      </div>
-      <div class="phone-frame">
-        <img src="./src/assets/runsphere/img3.png" alt="RunSphere Territories">
+        <img src="./src/assets/runsphere/img2.png" alt="TURFR map preview with sample territory claims">
       </div>
     </div>
 
     <!-- ── CONTENT ── -->
     <section class="proj-content">
 
-      <!-- ── Territory Capture & H3 Carving ── -->
       <div class="content-grid">
         <div class="section-body">
-          <p class="section-label">Geospatial Engine</p>
-          <h2 class="section-title">Territory Capture & H3 Carving</h2>
-          <p>When a runner completes a valid loop, the GPS trace is discretized into <strong>Uber H3 Resolution 11</strong> hexagonal cells — each covering roughly <strong>≈ 24.9 m edge length</strong> and <strong>≈ 2,161 m²</strong> of real-world area. This resolution aligns perfectly with city-block scale pedestrian movement without excessive memory consumption.</p>
-          <p>Hexagons are chosen over bounding boxes and quad-trees for a critical reason: <strong>all 6 neighbors share equidistant centers</strong>, giving uniform adjacency that eliminates the diagonal-distance distortion of square grids. This makes area and boundary calculations far more geographically honest.</p>
-          <p>Once the loop's H3 cells are captured, the system runs a <strong>Breadth-First Search (BFS) graph traversal</strong> over the neighbor adjacency matrix whenever a rival carves through existing territory. It detects all resulting connected subgraphs, retains only the <strong>Largest Connected Component</strong>, and discards isolated fragments — preventing fragmented "islands" from cluttering the map.</p>
-
+          <p class="section-label">Running and Turf</p>
+          <h2 class="section-title">Track your runs and claim ground</h2>
+          <p>Choose Free run to track your own progress, Turf to claim ground, or Quest to run through a set of stops. The run log shows your route, distance, moving time, pace and splits.</p>
+          <p>In Turf mode, close a loop and review your saved run before claiming the ground inside it. The Fastify API validates the GPS trace and uses PostGIS to process the claim. MapLibre displays territory on the map.</p>
         </div>
         <div>
-          <p class="section-label">Loop Validation Pipeline</p>
+          <p class="section-label">Run recording and privacy</p>
           <ul class="feat-list">
-            <li><span class="feat-icon">✦</span><span class="feat-text"><strong>Minimum 4 GPS points</strong> required for a valid loop submission.</span></li>
-            <li><span class="feat-icon">✦</span><span class="feat-text"><strong>60 m closure gate:</strong> start and finish fixes must be within 60 m of each other.</span></li>
-            <li><span class="feat-icon">✦</span><span class="feat-text"><strong>Area bounds:</strong> minimum 5,000 m² (filters roundabouts / GPS drift), maximum 5,000,000 m² (flags vehicle use).</span></li>
-            <li><span class="feat-icon">✦</span><span class="feat-text"><strong>Lexical cell sort:</strong> the H3 index array is stored in lexical order — not traversal order — erasing start/finish chronology and preventing residential doxxing.</span></li>
+            <li><span class="feat-icon">✦</span><span class="feat-text">SQLCipher encrypts locally buffered runs so you can record offline and sync when you reconnect.</span></li>
+            <li><span class="feat-icon">✦</span><span class="feat-text">The worker applies privacy trimming before a processed route is shared. You can choose who sees your runs.</span></li>
           </ul>
-        </div>
-      </div>
-
-      <!-- ── 3. Effort-Grace Scoring ── -->
-      <div class="content-grid">
-        <div class="section-body">
-          <p class="section-label">Scoring Algorithm</p>
-          <h2 class="section-title">Effort-Grace Speed Comparison</h2>
-          <p>A naive speed comparison would let a sprinter running a tiny 200 m loop trivially conquer a 10 km endurance loop simply by running faster. The <strong>Effort-Grace</strong> algorithm prevents this by rewarding larger perimeter efforts with a non-linear speed bonus applied to the challenger's effective speed before comparison.</p>
-          <div class="formula-block">
-<span class="comment">// Perimeter ratio of challenger vs current holder</span>
-Effort Ratio  = Perimeter_challenger / Perimeter_holder
-
-<span class="comment">// Grace bonus: capped at +15%, starts accruing above 1× perimeter</span>
-Grace         = min(0.15, max(0, (Effort Ratio − 1) × 0.05))
-
-<span class="comment">// Final speed used in the conquest comparison</span>
-Effective Speed = Base Speed × (1 + Grace)
-          </div>
-          <p>The result is a system where effort and exploration are intrinsically rewarded — not raw pace.</p>
-        </div>
-        <div>
-          <p class="section-label">Grace Scale</p>
-          <table class="grace-table">
-            <thead>
-              <tr><th>Challenger Perimeter</th><th>Grace Bonus</th><th>Effective Multiplier</th></tr>
-            </thead>
-            <tbody>
-              <tr><td>1× holder</td><td>+0%</td><td>1.00×</td></tr>
-              <tr><td>2× holder</td><td>+5%</td><td>1.05×</td></tr>
-              <tr><td>3× holder</td><td>+10%</td><td>1.10×</td></tr>
-              <tr><td>≥ 4× holder</td><td class="hi">+15% (cap)</td><td class="hi">1.15×</td></tr>
-            </tbody>
-          </table>
-          <div style="margin-top:12px;">
-            <ul class="feat-list">
-              <li><span class="feat-icon">✦</span><span class="feat-text">Clockwise and counter-clockwise loops award <strong>identical territory</strong> — signed geodesic area is discarded.</span></li>
-              <li><span class="feat-icon">✦</span><span class="feat-text">Score is fully <strong>pace-neutral</strong> — a 6 min/km runner can out-score a 4 min/km runner by exploring more ground.</span></li>
-            </ul>
-          </div>
         </div>
       </div>
 
@@ -345,7 +298,8 @@ Effective Speed = Base Speed × (1 + Grace)
         <div class="section-body">
           <p class="section-label">Machine Learning — System 1</p>
           <h2 class="section-title">Anti-Cheat Detection Pipeline</h2>
-          <p>The pipeline operates in two stages. First a <strong>rule-based hard filter</strong> in TypeScript applies deterministic hard limits on the raw GPS trace. Only activities that pass this gate are forwarded to the ML layer — keeping inference costs low.</p>
+          <p>The closed test uses rule-based GPS integrity checks. The Isolation Forest scorer is implemented and deferred for launch.</p>
+          <p>When the ML scorer is enabled, the pipeline operates in two stages. First a <strong>rule-based hard filter</strong> in TypeScript applies deterministic hard limits on the raw GPS trace. Only activities that pass this gate are forwarded to the ML layer — keeping inference costs low.</p>
           <p>The ML layer runs an <strong>unsupervised Isolation Forest</strong> (<code>n_estimators=200</code>, <code>contamination=0.03</code>) over 19 kinematic features. Isolation Forest is ideal here because anomalous movements — vehicle rides, e-bikes, GPS spoofing — require <em>fewer random partition splits</em> to isolate than the dense cluster of normal human running distributions.</p>
           <p>Critically: the model <strong>never auto-bans or rejects a user</strong>. High anomaly scores flag the activity for <strong>human moderator review</strong> in the Admin panel, keeping the system fair and auditable.</p>
         </div>
@@ -377,7 +331,8 @@ Effective Speed = Base Speed × (1 + Grace)
         <div class="section-body">
           <p class="section-label">Machine Learning — System 2</p>
           <h2 class="section-title">Quest Recommendation Engine</h2>
-          <p>Quest discovery uses an <strong>implicit-feedback Alternating Least Squares (ALS)</strong> matrix factorization model (<code>factors=64</code>, <code>iterations=20</code>) over a user-quest interaction matrix.</p>
+          <p>The ALS recommendation service is implemented and deferred for launch.</p>
+          <p>The recommendation service uses an <strong>implicit-feedback Alternating Least Squares (ALS)</strong> matrix factorization model (<code>factors=64</code>, <code>iterations=20</code>) over a user-quest interaction matrix.</p>
           <p>The interaction values are intentionally simple: <code>0</code> = unseen, <code>1</code> = accepted, <code>2</code> = completed. This keeps the signal honest without requiring explicit ratings — users express preference through action, not reflection.</p>
           <p>At serving time, latent factor dot-product scores are computed for all candidate quests, then filtered to only those whose centroids fall within a <strong>20 km Haversine bounding radius</strong> of the user's current coordinates. The user's location is passed at inference time and <strong>never stored in the training set</strong>.</p>
         </div>
@@ -396,56 +351,17 @@ Effective Speed = Base Speed × (1 + Grace)
       <div class="content-grid">
         <div class="section-body">
           <p class="section-label">Backend Engineering</p>
-          <h2 class="section-title">Event-Driven API & Worker Cluster</h2>
+          <h2 class="section-title">Event-Driven API & Background Worker</h2>
           <p>The Fastify 5 API enforces end-to-end type safety through <strong>TypeBox</strong> schemas shared from <code>packages/contracts</code> — the same schema validates HTTP request bodies at runtime and generates TypeScript types at compile time, eliminating a whole class of drift bugs.</p>
           <p>Verified run activities fan out to downstream workers via a <strong>transactional outbox pattern</strong> — the activity and its outbox event are written in the same Postgres transaction, then an async worker processes and delivers to progression, leaderboard, and push notification handlers. No external message broker required.</p>
-          <p>The worker cluster handles <strong>weekly immutable leaderboard snapshots</strong> (Asia/Kolkata timezone-aligned), <strong>monthly season resets</strong>, and a <strong>21-day rolling window collusion detector</strong> that flags A↔B↔A reciprocal claim-trading pairs sharing ≥ 90% of territory.</p>
+          <p>The background worker processes uploaded runs and handles weekly leaderboard snapshots and monthly Turf seasons.</p>
         </div>
         <div>
           <p class="section-label">Activity Ingestion</p>
           <ul class="feat-list">
-            <li><span class="feat-icon">✦</span><span class="feat-text"><strong>Chunked SHA-256 uploads:</strong> Sync coordinator chunks the GPS trace as canonical JSON, computes a deterministic SHA-256 checksum per chunk, and retries idempotently across network drops — zero data loss.</span></li>
-            <li><span class="feat-icon">✦</span><span class="feat-text"><strong>Offline-first:</strong> SQLCipher-encrypted local queue buffers pending submissions; chunks are replayed on reconnect with full idempotency guarantees.</span></li>
-            <li><span class="feat-icon">✦</span><span class="feat-text"><strong>Nominatim caching proxy:</strong> Rate-limits and caches geocoding results server-side — eliminates third-party API costs and prevents client IP exposure.</span></li>
+            <li><span class="feat-icon">✦</span><span class="feat-text"><strong>Chunked SHA-256 uploads:</strong> Sync coordinator chunks the GPS trace as canonical JSON, computes a deterministic SHA-256 checksum per chunk, and retries idempotently across network drops .</span></li>
+            <li><span class="feat-icon">✦</span><span class="feat-text"><strong>Offline-first:</strong> SQLCipher-encrypted local queue buffers pending submissions; chunks are replayed on reconnect when the connection returns.</span></li>
           </ul>
-        </div>
-      </div>
-
-      <!-- ── 7. Privacy & Security ── -->
-      <div class="wide-section">
-        <p class="section-label">Security & Privacy</p>
-        <h2 class="section-title">Privacy-by-Design — Every Layer</h2>
-        <div class="sec-grid">
-          <div class="sec-card">
-            <div class="sec-card-icon">🔐</div>
-            <h4>SQLCipher AES-256</h4>
-            <p>Local SQLite database encrypted on-device via <code>expo-sqlite</code> + SQLCipher. GPS buffers and tokens never exist in plaintext at rest — prevents unauthorized root-access extraction.</p>
-          </div>
-          <div class="sec-card">
-            <div class="sec-card-icon">🧬</div>
-            <h4>Biometric Attestation</h4>
-            <p>OS <code>BiometricPrompt</code> / Secure Enclave invoked at run ignition. The app only ever receives a boolean — biometric data is never accessed or persisted. Prevents device hand-off fraud.</p>
-          </div>
-          <div class="sec-card">
-            <div class="sec-card-icon">📍</div>
-            <h4>200 m Residential Trimming</h4>
-            <p>Automatic server-side clipping removes 200 m from both ends of any published trace (Ghost Race, shared routes) — home and workplace addresses remain unexposed.</p>
-          </div>
-          <div class="sec-card">
-            <div class="sec-card-icon">🗂️</div>
-            <h4>Lexical Cell Hashing</h4>
-            <p>H3 indexes are stored in lexical sort order — never in traversal sequence. The time-series of movement is completely stripped; nobody can infer where a run started or ended.</p>
-          </div>
-          <div class="sec-card">
-            <div class="sec-card-icon">🤝</div>
-            <h4>Collusion Detection</h4>
-            <p>A 21-day rolling window evaluates A↔B↔A reciprocal claim-trade patterns. Pairs sharing ≥ 90% of territory flag for review as artificial leaderboard boosting.</p>
-          </div>
-          <div class="sec-card">
-            <div class="sec-card-icon">🔒</div>
-            <h4>Zero Raw Coordinates in Analytics</h4>
-            <p>Crash reports, logs, and analytics contain only derived counters — never raw GPS coordinates. Nominatim geocoding is proxied server-side to prevent client IP exposure.</p>
-          </div>
         </div>
       </div>
 
