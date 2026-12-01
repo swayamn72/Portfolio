@@ -19,13 +19,16 @@
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
   <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
 
+  <link rel="stylesheet" href="/theme.css">
+  <script src="/theme.js"></script>
   <style>
+    :root { --accent-light: #be2043; }
     :root {
       --bg: #000;
-      --surface: rgba(255, 255, 255, .035);
-      --surface-2: rgba(255, 255, 255, .06);
-      --border: rgba(255, 255, 255, .09);
-      --border-hi: rgba(255, 255, 255, .2);
+      --surface: rgb(var(--theme-ink) / .035);
+      --surface-2: rgb(var(--theme-ink) / .06);
+      --border: rgb(var(--theme-ink) / .09);
+      --border-hi: rgb(var(--theme-ink) / .2);
       --text: #f4f4f6;
       --muted: #9a9aa6;
       --dim: #62626d;
@@ -67,7 +70,7 @@
       background:
         radial-gradient(900px 500px at 78% -8%, rgba(255, 59, 92, .16), transparent 65%),
         radial-gradient(800px 500px at 8% 4%, rgba(124, 92, 255, .13), transparent 65%),
-        radial-gradient(rgba(255, 255, 255, .07) 1px, transparent 1px);
+        radial-gradient(rgb(var(--theme-ink) / .07) 1px, transparent 1px);
       background-size: auto, auto, 28px 28px;
       -webkit-mask-image: linear-gradient(#000 0, #000 55%, transparent 100%);
       mask-image: linear-gradient(#000 0, #000 55%, transparent 100%);
@@ -101,7 +104,7 @@
       padding: 8px 8px 8px 20px;
       border: 1px solid var(--border);
       border-radius: 999px;
-      background: rgba(10, 10, 12, .62);
+      background: var(--theme-home-nav);
       -webkit-backdrop-filter: blur(18px) saturate(140%);
       backdrop-filter: blur(18px) saturate(140%);
     }
@@ -140,8 +143,8 @@
       cursor: pointer;
     }
     .btn:hover { border-color: var(--border-hi); background: var(--surface-2); }
-    .btn-primary { background: #fff; color: #000; border-color: #fff; }
-    .btn-primary:hover { background: #fff; box-shadow: 0 0 0 4px rgba(255, 255, 255, .12); }
+    .btn-primary { background: var(--theme-solid); color: var(--bg); border-color: var(--theme-solid); }
+    .btn-primary:hover { background: var(--theme-solid); box-shadow: 0 0 0 4px rgb(var(--theme-ink) / .12); }
     .btn-sm { padding: 8px 16px; font-size: .84rem; }
     .btn svg { width: 15px; height: 15px; flex-shrink: 0; }
 
@@ -164,7 +167,7 @@
       font-size: clamp(3.2rem, 8.4vw, 6.6rem);
       line-height: .94; letter-spacing: -.04em;
       margin: 26px 0 22px;
-      background: linear-gradient(180deg, #fff 30%, #8b8b97 118%);
+      background: linear-gradient(180deg, var(--theme-solid) 30%, var(--theme-gradient-end, #8b8b97) 118%);
       -webkit-background-clip: text; background-clip: text; color: transparent;
     }
 
@@ -198,7 +201,7 @@
     .float-tag {
       position: absolute; display: flex; align-items: center; gap: 10px;
       padding: 10px 16px; border-radius: 16px;
-      background: rgba(10, 10, 12, .72); border: 1px solid var(--border);
+      background: var(--theme-tag); border: 1px solid var(--border);
       -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
       font-size: .82rem; line-height: 1.25; box-shadow: 0 18px 40px rgba(0, 0, 0, .5);
     }
@@ -238,7 +241,7 @@
     }
     .card::before {
       content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
-      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, .07), transparent 45%);
+      background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--theme-ink) / .07), transparent 45%);
     }
     .card:hover { border-color: var(--border-hi); }
     .card:hover::before { opacity: 1; }
@@ -282,7 +285,7 @@
       top: 0; left: 0; right: 0;
       height: 100vh;
       overflow: hidden;
-      background: #000;
+      background: var(--bg);
       display: flex;
       flex-direction: column;
       z-index: 50;
@@ -402,7 +405,7 @@
       font-size: clamp(1.2rem, 2vw, 1.7rem);
       font-weight: 800;
       letter-spacing: -.025em;
-      color: #fff;
+      color: var(--theme-solid);
     }
     .vs-proj-counter {
       font-family: var(--mono);
@@ -421,7 +424,7 @@
     }
     .vs-proj-desc {
       font-size: .9rem;
-      color: rgba(240,238,234,.42);
+      color: rgb(var(--theme-copy) / .42);
       line-height: 1.82;
       margin-bottom: 18px;
       max-width: 400px;
@@ -444,7 +447,7 @@
     }
     .vs-feat span {
       font-size: .82rem;
-      color: rgba(240,238,234,.58);
+      color: rgb(var(--theme-copy) / .58);
       line-height: 1.6;
     }
     .vs-pills {
@@ -459,8 +462,8 @@
       gap: 5px;
       padding: 4px 11px;
       border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.1);
-      background: rgba(255,255,255,.04);
+      border: 1px solid rgb(var(--theme-ink) / .1);
+      background: rgb(var(--theme-ink) / .04);
       font-family: var(--mono);
       font-size: .7rem;
       color: var(--muted);
@@ -497,7 +500,7 @@
     .vs-tl-rail {
       position: absolute;
       top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(255,255,255,.07);
+      background: rgb(var(--theme-ink) / .07);
       border-radius: 2px;
     }
     .vs-tl-fill {
@@ -522,11 +525,11 @@
     .vs-tl-marker-inner {
       width: 100%; height: 100%;
       border-radius: 50%;
-      background: #09090b;
+      background: var(--theme-raised);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: #fff;
+      color: var(--theme-solid);
     }
     .vs-tl-marker-inner svg {
       width: 20px;
@@ -582,20 +585,20 @@
       width: 100%;
       border-radius: 12px;
       overflow: hidden;
-      border: 1px solid rgba(255,255,255,.1);
-      box-shadow: 0 25px 80px rgba(0,0,0,.8), 0 0 0 1px rgba(255,255,255,.03);
+      border: 1px solid rgb(var(--theme-ink) / .1);
+      box-shadow: 0 25px 80px rgba(0,0,0,.8), 0 0 0 1px rgb(var(--theme-ink) / .03);
       background: #000;
       transition: transform .5s cubic-bezier(.2,.8,.2,1);
     }
     .vs-frame-desktop:hover { transform: scale(1.02) translateY(-4px); }
     .vs-frame-chrome {
-      background: rgba(255, 255, 255, 0.05);
+      background: rgb(var(--theme-ink) / 0.05);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       padding: 10px 16px;
       display: flex;
       align-items: center;
-      border-bottom: 1px solid rgba(255,255,255,.05);
+      border-bottom: 1px solid rgb(var(--theme-ink) / .05);
       position: relative;
     }
     .vs-frame-dots { display: flex; gap: 7px; }
@@ -609,12 +612,12 @@
       left: 50%;
       transform: translateX(-50%);
       background: rgba(0,0,0,.4);
-      border: 1px solid rgba(255,255,255,.05);
+      border: 1px solid rgb(var(--theme-ink) / .05);
       border-radius: 6px;
       padding: 4px 20px;
       font-family: var(--mono);
       font-size: 10px;
-      color: rgba(255,255,255,.4);
+      color: rgb(var(--theme-ink) / .4);
       letter-spacing: .05em;
     }
     .vs-frame-body img {
@@ -628,7 +631,7 @@
       border-radius: 40px;
       overflow: hidden;
       border: 6px solid #1f1f22; /* Sleek titanium/metallic border */
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,.1), 0 30px 60px rgba(0,0,0,.8);
+      box-shadow: inset 0 0 0 1px rgb(var(--theme-ink) / .1), 0 30px 60px rgba(0,0,0,.8);
       background: #000;
       position: relative;
       transition: transform .5s cubic-bezier(.2,.8,.2,1);
@@ -661,14 +664,14 @@
     /* Mobile fallback — simple stacked cards */
     .vs-mobile { display: none; }
     .vs-mob-card {
-      background: rgba(255,255,255,.025);
+      background: rgb(var(--theme-ink) / .025);
       border: 1px solid var(--border);
       border-radius: 18px;
       overflow: hidden;
       margin-bottom: 20px;
       transition: border-color .3s;
     }
-    .vs-mob-card:hover { border-color: rgba(255,255,255,.15); }
+    .vs-mob-card:hover { border-color: rgb(var(--theme-ink) / .15); }
     .vs-mob-top-bar { height: 2px; }
     .vs-mob-info { padding: 28px 24px; }
     .vs-mob-meta { display: flex; justify-content: space-between; margin-bottom: 12px; }
@@ -677,26 +680,26 @@
     .vs-mob-title {
       font-family: var(--display);
       font-size: 1.4rem; font-weight: 800; letter-spacing: -.025em;
-      margin-bottom: 10px; color: #fff;
+      margin-bottom: 10px; color: var(--theme-solid);
     }
     .vs-mob-desc { font-size: .88rem; color: var(--muted); line-height: 1.75; margin-bottom: 16px; }
     .vs-mob-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 20px; }
     .vs-mob-pill {
       padding: 4px 11px; border-radius: 999px;
-      border: 1px solid rgba(255,255,255,.1);
-      background: rgba(255,255,255,.04);
+      border: 1px solid rgb(var(--theme-ink) / .1);
+      background: rgb(var(--theme-ink) / .04);
       font-family: var(--mono); font-size: .7rem; color: var(--muted);
     }
     .vs-mob-image { border-top: 1px solid var(--border); }
     .vs-mob-image img { width: 100%; aspect-ratio: 16/9; object-fit: cover; object-position: top; display: block; }
     .vs-mob-link {
       display: flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 14px; border-top: 1px solid rgba(255,255,255,.06);
+      padding: 14px; border-top: 1px solid rgb(var(--theme-ink) / .06);
       font-size: .82rem; font-weight: 600;
       text-decoration: none;
       transition: background .2s;
     }
-    .vs-mob-link:hover { background: rgba(255,255,255,.04); }
+    .vs-mob-link:hover { background: rgb(var(--theme-ink) / .04); }
 
     /* Responsive toggle */
     @media (max-width: 900px) {
@@ -718,11 +721,11 @@
     .cp-card:hover .cp-visit { color: var(--text); }
 
     .graph { margin-top: 16px; padding: 24px 28px 26px; }
-    .tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 5px; width: max-content; max-width: 100%; border: 1px solid var(--border); border-radius: 999px; background: rgba(0, 0, 0, .35); }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; padding: 5px; width: max-content; max-width: 100%; border: 1px solid var(--border); border-radius: 999px; background: var(--theme-tab-track); }
     .tab { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: .86rem; font-weight: 500; cursor: pointer; transition: background .2s, color .2s; }
     .tab img { width: 15px; height: 15px; object-fit: contain; }
     .tab:hover { color: var(--text); }
-    .tab.active { background: #fff; color: #000; }
+    .tab.active { background: var(--theme-solid); color: var(--bg); }
     .panel { margin-top: 22px; }
     .panel.hidden { display: none; }
     .panel-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
@@ -738,7 +741,7 @@
     .skill-card { padding: 28px; }
     .skill-card h3 { font-family: var(--display); font-size: 1.1rem; font-weight: 700; margin-bottom: 16px; }
     .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: rgba(255, 255, 255, .02); font-size: .86rem; color: var(--muted); transition: color .2s, border-color .2s; }
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); background: rgb(var(--theme-ink) / .02); font-size: .86rem; color: var(--muted); transition: color .2s, border-color .2s; }
     .pill:hover { color: var(--text); border-color: var(--border-hi); }
 
     /* ── education & achievements ── */
@@ -790,7 +793,7 @@
     .ach-pane-text .btn { align-self: flex-start; }
     
     .ach-pane-visual {
-      padding: 32px; background: #09090b; display: flex; flex-direction: column;
+      padding: 32px; background: var(--theme-raised); display: flex; flex-direction: column;
     }
     .ach-collage {
       display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; height: 100%;
@@ -846,7 +849,7 @@
     .contact-h {
       font-family: var(--display); font-weight: 800; letter-spacing: -.045em; line-height: .95;
       font-size: clamp(2.8rem, 8vw, 6.2rem);
-      background: linear-gradient(180deg, #fff 30%, #7c7c88 120%); -webkit-background-clip: text; background-clip: text; color: transparent;
+      background: linear-gradient(180deg, var(--theme-solid) 30%, var(--theme-gradient-end, #7c7c88) 120%); -webkit-background-clip: text; background-clip: text; color: transparent;
     }
     .contact-p { color: var(--muted); margin: 22px auto 34px; max-width: 46ch; }
     .contact-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
@@ -857,7 +860,7 @@
     /* ── command palette ── */
     #palette { position: fixed; inset: 0; z-index: 1000; display: none; align-items: flex-start; justify-content: center; padding: 14vh 16px 0; background: rgba(0, 0, 0, .6); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
     #palette.open { display: flex; }
-    .pal { width: min(600px, 100%); border: 1px solid var(--border-hi); border-radius: 20px; background: #0b0b0e; box-shadow: 0 40px 100px rgba(0, 0, 0, .8); overflow: hidden; animation: pop .18s ease-out; }
+    .pal { width: min(600px, 100%); border: 1px solid var(--border-hi); border-radius: 20px; background: var(--theme-panel); box-shadow: 0 40px 100px rgba(0, 0, 0, .8); overflow: hidden; animation: pop .18s ease-out; }
     @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } }
     .pal-input { display: flex; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--border); }
     .pal-input svg { width: 18px; height: 18px; color: var(--dim); flex-shrink: 0; }
@@ -923,10 +926,16 @@
       <li><a href="#skills" data-scroll>Skills</a></li>
       <li><a href="#contact" data-scroll>Contact</a></li>
     </ul>
-    <button class="kbd-btn" id="openPalette" aria-label="Open command menu">
-      <span class="lbl-desktop">Search</span><span class="lbl-mobile">Menu</span>
-      <kbd id="kbdHint">Ctrl K</kbd>
-    </button>
+    <div class="theme-nav-actions">
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Light theme" aria-pressed="false" title="Switch theme">
+        <svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+        <svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.9 13.4A9 9 0 0 1 10.6 3.1a9 9 0 1 0 10.3 10.3Z"/></svg>
+      </button>
+      <button class="kbd-btn" id="openPalette" aria-label="Open command menu">
+        <span class="lbl-desktop">Search</span><span class="lbl-mobile">Menu</span>
+        <kbd id="kbdHint">Ctrl K</kbd>
+      </button>
+    </div>
   </nav>
 
   <main>
@@ -1063,7 +1072,7 @@
                     <span class="vs-proj-name">TURFR</span>
                     <span class="vs-proj-counter">01 / 06</span>
                   </div>
-                  <p class="vs-category-label" style="color:#3DDC7E">Mobile · Backend · ML · Geospatial</p>
+                  <p class="vs-category-label" style="color:var(--project-3ddc7e, #3DDC7E)">Mobile · Backend · ML · Geospatial</p>
                   <p class="vs-proj-desc">An Android running app for Mumbai. Track your runs, claim ground by closing loops, and take on quests. Currently in closed testing. <a href="mailto:swayamsn123@gmail.com?subject=TURFR%20closed%20testing" style="text-decoration:underline">Email me to try TURFR</a> and I’ll add you to the testers list.</p>
                   <div class="vs-features">
                     <div class="vs-feat"><svg class="vs-feat-spark" width="12" height="12" viewBox="0 0 24 24" fill="#3DDC7E"><path d="M12 2L13.5 9L20 10.5L13.5 12L12 19L10.5 12L4 10.5L10.5 9L12 2Z"/></svg><span>Turf claims from closed GPS loops, displayed on the MapLibre map</span></div>
@@ -1073,7 +1082,7 @@
                   <div class="vs-pills">
                     <span class="vs-pill">Expo 57 / RN 0.86</span><span class="vs-pill">Fastify 5</span><span class="vs-pill">PostGIS</span><span class="vs-pill">Uber H3</span><span class="vs-pill">Isolation Forest</span><span class="vs-pill">ALS</span>
                   </div>
-                  <a class="vs-case-link" href="./project-runsphere.html" style="color:#3DDC7E">View detailed project info <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+                  <a class="vs-case-link" href="./project-runsphere.html" style="color:var(--project-3ddc7e, #3DDC7E)">View detailed project info <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
                 </div>
 
                 <!-- Slot 1: Aquila -->
@@ -1083,7 +1092,7 @@
                     <span class="vs-proj-name">Aquila</span>
                     <span class="vs-proj-counter">01 / 06</span>
                   </div>
-                  <p class="vs-category-label" style="color:#7c5cff">Systems Programming</p>
+                  <p class="vs-category-label" style="color:var(--project-7c5cff, #7c5cff)">Systems Programming</p>
                   <p class="vs-proj-desc">An event-driven trading simulator that replays historical market data with nanosecond precision, removing OOP overhead to push single-thread performance to the hardware limit.</p>
                   <div class="vs-features">
                     <div class="vs-feat"><svg class="vs-feat-spark" width="12" height="12" viewBox="0 0 24 24" fill="#7c5cff"><path d="M12 2L13.5 9L20 10.5L13.5 12L12 19L10.5 12L4 10.5L10.5 9L12 2Z"/></svg><span>Lock-free SPSC event bus — 1.15 ns/op</span></div>
@@ -1093,7 +1102,7 @@
                   <div class="vs-pills">
                     <span class="vs-pill">C++23</span><span class="vs-pill">CRTP</span><span class="vs-pill">std::pmr</span><span class="vs-pill">Lock-free</span><span class="vs-pill">Zero-copy</span>
                   </div>
-                  <a class="vs-case-link" href="./project-aquila.html" style="color:#7c5cff">View detailed project info <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+                  <a class="vs-case-link" href="./project-aquila.html" style="color:var(--project-7c5cff, #7c5cff)">View detailed project info <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
                 </div>
 
                 <!-- Slot 2: Aegis Web -->
@@ -1103,7 +1112,7 @@
                     <span class="vs-proj-name">Aegis</span>
                     <span class="vs-proj-counter">02 / 06</span>
                   </div>
-                  <p class="vs-category-label" style="color:#38bdf8">Web Application</p>
+                  <p class="vs-category-label" style="color:var(--project-38bdf8, #38bdf8)">Web Application</p>
                   <p class="vs-proj-desc">Team recruitment, profile building, tournament registration and an organisation portal with real-time live chat, deployed on AWS.</p>
                   <div class="vs-features">
                     <div class="vs-feat"><svg class="vs-feat-spark" width="12" height="12" viewBox="0 0 24 24" fill="#38bdf8"><path d="M12 2L13.5 9L20 10.5L13.5 12L12 19L10.5 12L4 10.5L10.5 9L12 2Z"/></svg><span>Real-time live chat over Socket.io</span></div>
@@ -1113,7 +1122,7 @@
                   <div class="vs-pills">
                     <span class="vs-pill">React</span><span class="vs-pill">Node.js</span><span class="vs-pill">MongoDB</span><span class="vs-pill">Socket.io</span><span class="vs-pill">AWS</span>
                   </div>
-                  <a class="vs-case-link" href="./project-aegis.html" style="color:#38bdf8">View detailed project info <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+                  <a class="vs-case-link" href="./project-aegis.html" style="color:var(--project-38bdf8, #38bdf8)">View detailed project info <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
                 </div>
 
                 <!-- Slot 3: Aegis Mobile -->
@@ -1123,7 +1132,7 @@
                     <span class="vs-proj-name">Aegis Mobile</span>
                     <span class="vs-proj-counter">03 / 06</span>
                   </div>
-                  <p class="vs-category-label" style="color:#34d399">Android App</p>
+                  <p class="vs-category-label" style="color:var(--project-34d399, #34d399)">Android App</p>
                   <p class="vs-proj-desc">Flutter app with full feature parity with the web client. Clean architecture with Riverpod state management and a UI tuned for touch.</p>
                   <div class="vs-features">
                     <div class="vs-feat"><svg class="vs-feat-spark" width="12" height="12" viewBox="0 0 24 24" fill="#34d399"><path d="M12 2L13.5 9L20 10.5L13.5 12L12 19L10.5 12L4 10.5L10.5 9L12 2Z"/></svg><span>Riverpod state management</span></div>
@@ -1133,7 +1142,7 @@
                   <div class="vs-pills">
                     <span class="vs-pill">Flutter</span><span class="vs-pill">Dart</span><span class="vs-pill">Riverpod</span><span class="vs-pill">Socket.io</span>
                   </div>
-                  <a class="vs-case-link" href="./project-aegis-mobile.html" style="color:#34d399">View detailed project info <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+                  <a class="vs-case-link" href="./project-aegis-mobile.html" style="color:var(--project-34d399, #34d399)">View detailed project info <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
                 </div>
 
                 <!-- Slot 4: CodeMortem -->
@@ -1143,7 +1152,7 @@
                     <span class="vs-proj-name">CodeMortem</span>
                     <span class="vs-proj-counter">04 / 06</span>
                   </div>
-                  <p class="vs-category-label" style="color:#f97316">Web Application</p>
+                  <p class="vs-category-label" style="color:var(--project-f97316, #f97316)">Web Application</p>
                   <p class="vs-proj-desc">Interactive lessons with animated diagrams, MCQ checkpoints and live rating graphs fetched from Codeforces, LeetCode, CodeChef and AtCoder.</p>
                   <div class="vs-features">
                     <div class="vs-feat"><svg class="vs-feat-spark" width="12" height="12" viewBox="0 0 24 24" fill="#f97316"><path d="M12 2L13.5 9L20 10.5L13.5 12L12 19L10.5 12L4 10.5L10.5 9L12 2Z"/></svg><span>Animated lesson diagrams and code walkthroughs</span></div>
@@ -1153,7 +1162,7 @@
                   <div class="vs-pills">
                     <span class="vs-pill">Next.js</span><span class="vs-pill">TypeScript</span><span class="vs-pill">Tailwind</span>
                   </div>
-                  <a class="vs-case-link" href="./project-codemortem.html" style="color:#f97316">View detailed project info <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+                  <a class="vs-case-link" href="./project-codemortem.html" style="color:var(--project-f97316, #f97316)">View detailed project info <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
                 </div>
 
                 <!-- Slot 5: Vertex-Swarm -->
@@ -1163,7 +1172,7 @@
                     <span class="vs-proj-name">Vertex-Swarm</span>
                     <span class="vs-proj-counter">05 / 06</span>
                   </div>
-                  <p class="vs-category-label" style="color:#e879f9">Fintech · AI</p>
+                  <p class="vs-category-label" style="color:var(--project-e879f9, #e879f9)">Fintech · AI</p>
                   <p class="vs-proj-desc">Graph-native fraud detection that treats fraud as a network problem. Bridge-finder and density agents flag coordinated attacks with sub-20 ms latency.</p>
                   <div class="vs-features">
                     <div class="vs-feat"><svg class="vs-feat-spark" width="12" height="12" viewBox="0 0 24 24" fill="#e879f9"><path d="M12 2L13.5 9L20 10.5L13.5 12L12 19L10.5 12L4 10.5L10.5 9L12 2Z"/></svg><span>Bridge-finder agents flag shared-device networks</span></div>
@@ -1173,7 +1182,7 @@
                   <div class="vs-pills">
                     <span class="vs-pill">Graph DB</span><span class="vs-pill">Python</span><span class="vs-pill">Next.js</span><span class="vs-pill">Swarm AI</span>
                   </div>
-                  <a class="vs-case-link" href="./project-vertexswarm.html" style="color:#e879f9">View detailed project info <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
+                  <a class="vs-case-link" href="./project-vertexswarm.html" style="color:var(--project-e879f9, #e879f9)">View detailed project info <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></svg></a>
                 </div>
 
               </div>
@@ -1279,68 +1288,68 @@
                     <div class="vs-mob-card">
             <div class="vs-mob-top-bar" style="background:#3DDC7E"></div>
             <div class="vs-mob-info">
-              <div class="vs-mob-meta"><span class="vs-mob-cat" style="color:#3DDC7E">Mobile · Backend · ML · Geospatial</span><span class="vs-mob-num">01 / 06</span></div>
+              <div class="vs-mob-meta"><span class="vs-mob-cat" style="color:var(--project-3ddc7e, #3DDC7E)">Mobile · Backend · ML · Geospatial</span><span class="vs-mob-num">01 / 06</span></div>
               <h3 class="vs-mob-title">TURFR</h3>
               <p class="vs-mob-desc">An Android running app for Mumbai. Track your runs, claim ground by closing loops, and take on quests. Currently in closed testing. <a href="mailto:swayamsn123@gmail.com?subject=TURFR%20closed%20testing" style="text-decoration:underline">Email me to try TURFR</a> and I’ll add you to the testers list.</p>
               <div class="vs-mob-pills"><span class="vs-mob-pill">Expo 57 / RN 0.86</span><span class="vs-mob-pill">Fastify 5</span><span class="vs-mob-pill">PostGIS</span><span class="vs-mob-pill">Uber H3</span><span class="vs-mob-pill">SQLCipher</span><span class="vs-mob-pill">Isolation Forest</span><span class="vs-mob-pill">ALS</span></div>
             </div>
             <div class="vs-mob-image"><img src="./src/assets/runsphere/img1.png" alt="TURFR Home preview with sample data" loading="lazy" style="aspect-ratio:9/16;object-fit:cover"></div>
-            <a class="vs-mob-link" href="./project-runsphere.html" style="color:#3DDC7E">View case study →</a>
+            <a class="vs-mob-link" href="./project-runsphere.html" style="color:var(--project-3ddc7e, #3DDC7E)">View case study →</a>
           </div>
           <div class="vs-mob-card">
             <div class="vs-mob-top-bar" style="background:#7c5cff"></div>
             <div class="vs-mob-info">
-              <div class="vs-mob-meta"><span class="vs-mob-cat" style="color:#7c5cff">Systems Programming</span><span class="vs-mob-num">01 / 06</span></div>
+              <div class="vs-mob-meta"><span class="vs-mob-cat" style="color:var(--project-7c5cff, #7c5cff)">Systems Programming</span><span class="vs-mob-num">01 / 06</span></div>
               <h3 class="vs-mob-title">Aquila</h3>
               <p class="vs-mob-desc">An event-driven trading simulator with nanosecond precision, removing OOP overhead for hardware-limit performance.</p>
               <div class="vs-mob-pills"><span class="vs-mob-pill">C++23</span><span class="vs-mob-pill">CRTP</span><span class="vs-mob-pill">Lock-free</span></div>
             </div>
             <div class="vs-mob-image"><img src="./src/assets/aquilaDashboard.png" alt="Aquila" loading="lazy"></div>
-            <a class="vs-mob-link" href="./project-aquila.html" style="color:#7c5cff">View case study →</a>
+            <a class="vs-mob-link" href="./project-aquila.html" style="color:var(--project-7c5cff, #7c5cff)">View case study →</a>
           </div>
           <div class="vs-mob-card">
             <div class="vs-mob-top-bar" style="background:#38bdf8"></div>
             <div class="vs-mob-info">
-              <div class="vs-mob-meta"><span class="vs-mob-cat" style="color:#38bdf8">Web Application</span><span class="vs-mob-num">02 / 06</span></div>
+              <div class="vs-mob-meta"><span class="vs-mob-cat" style="color:var(--project-38bdf8, #38bdf8)">Web Application</span><span class="vs-mob-num">02 / 06</span></div>
               <h3 class="vs-mob-title">Aegis</h3>
               <p class="vs-mob-desc">Team recruitment, tournament registration and an organisation portal with real-time live chat, deployed on AWS.</p>
               <div class="vs-mob-pills"><span class="vs-mob-pill">React</span><span class="vs-mob-pill">Node.js</span><span class="vs-mob-pill">Socket.io</span><span class="vs-mob-pill">AWS</span></div>
             </div>
             <div class="vs-mob-image"><img src="./src/assets/aegis.png" alt="Aegis" loading="lazy"></div>
-            <a class="vs-mob-link" href="./project-aegis.html" style="color:#38bdf8">View case study →</a>
+            <a class="vs-mob-link" href="./project-aegis.html" style="color:var(--project-38bdf8, #38bdf8)">View case study →</a>
           </div>
           <div class="vs-mob-card">
             <div class="vs-mob-top-bar" style="background:#34d399"></div>
             <div class="vs-mob-info">
-              <div class="vs-mob-meta"><span class="vs-mob-cat" style="color:#34d399">Android App</span><span class="vs-mob-num">03 / 06</span></div>
+              <div class="vs-mob-meta"><span class="vs-mob-cat" style="color:var(--project-34d399, #34d399)">Android App</span><span class="vs-mob-num">03 / 06</span></div>
               <h3 class="vs-mob-title">Aegis Mobile</h3>
               <p class="vs-mob-desc">Flutter companion app with full feature parity, Riverpod state management and Socket.io real-time chat.</p>
               <div class="vs-mob-pills"><span class="vs-mob-pill">Flutter</span><span class="vs-mob-pill">Dart</span><span class="vs-mob-pill">Riverpod</span></div>
             </div>
             <div class="vs-mob-image"><img src="./src/assets/aegismobile.png" alt="Aegis Mobile" loading="lazy" style="aspect-ratio:9/16;object-fit:cover"></div>
-            <a class="vs-mob-link" href="./project-aegis-mobile.html" style="color:#34d399">View case study →</a>
+            <a class="vs-mob-link" href="./project-aegis-mobile.html" style="color:var(--project-34d399, #34d399)">View case study →</a>
           </div>
           <div class="vs-mob-card">
             <div class="vs-mob-top-bar" style="background:#f97316"></div>
             <div class="vs-mob-info">
-              <div class="vs-mob-meta"><span class="vs-mob-cat" style="color:#f97316">Web Application</span><span class="vs-mob-num">04 / 06</span></div>
+              <div class="vs-mob-meta"><span class="vs-mob-cat" style="color:var(--project-f97316, #f97316)">Web Application</span><span class="vs-mob-num">04 / 06</span></div>
               <h3 class="vs-mob-title">CodeMortem</h3>
               <p class="vs-mob-desc">Interactive CP lessons with animated diagrams, MCQ checkpoints and live rating graphs.</p>
               <div class="vs-mob-pills"><span class="vs-mob-pill">Next.js</span><span class="vs-mob-pill">TypeScript</span><span class="vs-mob-pill">Tailwind</span></div>
             </div>
             <div class="vs-mob-image"><img src="./src/assets/codemortem.png" alt="CodeMortem" loading="lazy"></div>
-            <a class="vs-mob-link" href="./project-codemortem.html" style="color:#f97316">View case study →</a>
+            <a class="vs-mob-link" href="./project-codemortem.html" style="color:var(--project-f97316, #f97316)">View case study →</a>
           </div>
           <div class="vs-mob-card">
             <div class="vs-mob-top-bar" style="background:#e879f9"></div>
             <div class="vs-mob-info">
-              <div class="vs-mob-meta"><span class="vs-mob-cat" style="color:#e879f9">Fintech · AI</span><span class="vs-mob-num">05 / 06</span></div>
+              <div class="vs-mob-meta"><span class="vs-mob-cat" style="color:var(--project-e879f9, #e879f9)">Fintech · AI</span><span class="vs-mob-num">05 / 06</span></div>
               <h3 class="vs-mob-title">Vertex-Swarm</h3>
               <p class="vs-mob-desc">Graph-native fraud detection with swarm AI agents and sub-20 ms latency on live POS transactions.</p>
               <div class="vs-mob-pills"><span class="vs-mob-pill">Graph DB</span><span class="vs-mob-pill">Python</span><span class="vs-mob-pill">Swarm AI</span></div>
             </div>
             <div class="vs-mob-image"><img src="./src/assets/vertexswarm.png" alt="Vertex-Swarm" loading="lazy"></div>
-            <a class="vs-mob-link" href="./project-vertexswarm.html" style="color:#e879f9">View case study →</a>
+            <a class="vs-mob-link" href="./project-vertexswarm.html" style="color:var(--project-e879f9, #e879f9)">View case study →</a>
           </div>
         </div>
       </div>
@@ -1838,22 +1847,24 @@
       if (c) c.resize();
     }));
 
+    const chartStyle = getComputedStyle(document.documentElement);
+    const chartColor = property => chartStyle.getPropertyValue(property).trim();
     const chartDefaults = {
       responsive: true, maintainAspectRatio: false,
       interaction: { mode: 'index', intersect: false },
       plugins: {
         legend: { display: false },
         tooltip: {
-          backgroundColor: 'rgba(8,8,10,.96)', borderColor: 'rgba(255,255,255,.14)', borderWidth: 1,
-          titleColor: '#f4f4f6', bodyColor: '#a8a8b3',
+          backgroundColor: () => chartColor("--chart-tooltip"), borderColor: () => chartColor("--chart-border"), borderWidth: 1,
+          titleColor: () => chartColor("--text"), bodyColor: () => chartColor("--chart-body"),
           titleFont: { family: 'Instrument Sans', size: 12, weight: '600' },
           bodyFont: { family: 'JetBrains Mono', size: 11 },
           padding: 12, cornerRadius: 10, displayColors: false
         }
       },
       scales: {
-        x: { grid: { color: 'rgba(255,255,255,.04)' }, ticks: { color: '#62626d', font: { family: 'JetBrains Mono', size: 10 }, maxTicksLimit: 8 } },
-        y: { grid: { color: 'rgba(255,255,255,.05)' }, ticks: { color: '#62626d', font: { family: 'JetBrains Mono', size: 10 } } }
+        x: { grid: { color: () => chartColor("--chart-grid-x") }, ticks: { color: () => chartColor("--dim"), font: { family: 'JetBrains Mono', size: 10 }, maxTicksLimit: 8 } },
+        y: { grid: { color: () => chartColor("--chart-grid-y") }, ticks: { color: () => chartColor("--dim"), font: { family: 'JetBrains Mono', size: 10 } } }
       }
     };
 
@@ -1888,7 +1899,7 @@
             data, borderColor: color, backgroundColor: color.replace('1)', '0.08)'),
             borderWidth: 2, pointRadius: 3, pointHoverRadius: 5,
             pointBackgroundColor: useBandColors ? c => colorForValue(c.parsed?.y) : color,
-            pointBorderColor: 'rgba(0,0,0,.9)', pointBorderWidth: 1.5,
+            pointBorderColor: () => chartColor("--chart-point-border"), pointBorderWidth: 1.5,
             tension: .35, fill: true, spanGaps: true,
             segment: useBandColors ? { borderColor: c => colorForValue(c.p1.parsed.y) } : undefined
           }]
@@ -1899,6 +1910,10 @@
       charts[id] = chart;
       return chart;
     }
+
+    document.addEventListener("portfolio:themechange", () => {
+      Object.values(charts).forEach(chart => chart.update("none"));
+    });
 
     const setText = (id, text) => { const el = document.getElementById(id); if (el) el.textContent = text; };
     function setRating(id, value, color) {
